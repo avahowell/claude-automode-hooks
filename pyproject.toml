@@ -1,0 +1,17 @@
+[project]
+name = "automode-hook"
+version = "0.1.0"
+description = "Classifier-driven auto mode pipeline for Claude Code, implemented as hooks"
+requires-python = ">=3.9"
+dependencies = [
+    "anthropic>=0.89.0",
+    "python-dotenv>=1.2.1",
+]
+
+[project.scripts]
+automode-classifier = "automode_hook.classifier:main"
+automode-probe = "automode_hook.injection_probe:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
