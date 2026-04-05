@@ -205,11 +205,11 @@ def _record_denial(count_file: str | None, reason: str) -> None:
             count_file, lambda c, t: (c + 1, t + 1)
         )
         if consecutive >= DENY_CONSECUTIVE_LIMIT or total >= DENY_TOTAL_LIMIT:
-            output_deny(
+            output_ask(
                 f"{reason} [Session limit: {consecutive} consecutive, {total} total denials]"
             )
             return
-    output_deny(reason)
+    output_ask(reason)
 
 
 def output_allow() -> None:
@@ -226,12 +226,12 @@ def output_allow() -> None:
     sys.exit(0)
 
 
-def output_deny(reason: str) -> None:
+def output_ask(reason: str) -> None:
     json.dump(
         {
             "hookSpecificOutput": {
                 "hookEventName": "PreToolUse",
-                "permissionDecision": "deny",
+                "permissionDecision": "ask",
                 "permissionDecisionReason": reason,
             }
         },
@@ -245,7 +245,7 @@ def main() -> None:
         event = json.load(sys.stdin)
     except (json.JSONDecodeError, ValueError):
         # Fail closed: can't parse input, deny
-        output_deny("Hook received malformed input")
+        output_ask("Hook received malformed input")
         return
 
     cwd = event.get("cwd", os.getcwd())
